@@ -1,283 +1,419 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Aliya Nuralieva Studio | Перманентный макияж в Бишкеке</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* Эти стили выравнивают контент и изображение на главном экране по центру, делают изображение квадратным и добавляют фон. */
+      .hero {
+        display: flex; /* Располагает дочерние элементы в ряд */
+        align-items: center; /* Вертикальное выравнивание для flex-элементов */
+      }
+      /* Контейнер для фото и его фона */
+      .hero-image {
+        position: relative; /* Чтобы абсолютно позиционировать дочерние элементы */
+        flex: 1;
+        min-height: 620px; /* Увеличим высоту для портретного фото */
+      }
+      .hero-img-container {
+        width: 400px; /* Задаем фиксированную ширину */
+        height: 580px; /* Задаем высоту для фото в полный рост */
+        overflow: hidden; /* Обрезаем все, что выходит за рамки */
+        border-radius: 20px; /* Смягчим углы */
+        position: absolute; /* Абсолютное позиционирование */
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%); /* Центрируем */
+        z-index: 2; /* Фото поверх фона */
+        box-shadow: var(--shadow);
+      }
+      .hero-img-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Масштабирует изображение, чтобы оно заполнило контейнер, сохраняя пропорции */
+      }
+      /* Стили для декоративного фона */
+      .decor-1 {
+        width: 400px; /* Такая же ширина, как у фото */
+        height: 580px; /* Такая же высота, как у фото */
+        background: linear-gradient(
+          135deg,
+          rgba(232, 196, 196, 0.5),
+          transparent
+        );
+        border-radius: 20px; /* Такие же закругленные углы, как у фото */
+        position: absolute; /* Абсолютное позиционирование */
+        top: 50%;
+        left: 50%;
+        /* Смещаем фон относительно центра */
+        transform: translate(-45%, -55%);
+        z-index: 1; /* Фон под фото */
+      }
+      /* Скрываем второй декоративный элемент */
+      .decor-2 {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
     <!-- Навигация -->
     <header class="header">
-        <div class="header-container">
-            <div class="logo">
-                <h1>ALIYA NURALIEVA</h1>
-                <span>PERMANENT MAKE UP STUDIO</span>
-            </div>
-            
-            <nav class="nav-menu">
-                <ul>
-                    <li><a href="#home">Главная</a></li>
-                    <li><a href="#services">Услуги</a></li>
-                    <li><a href="#before-after">До / После</a></li>
-                    <li><a href="#portfolio">Портфолио</a></li>
-                    <li><a href="#education">Обучение</a></li>
-                    <li><a href="#shop">Товары</a></li>
-                    <li><a href="#contacts">Контакты</a></li>
-                </ul>
-            </nav>
-
-            <a href="https://wa.me/9969990207075?text=Здравствуйте,%20хочу%20проконсультироваться%20по%20поводу%20процедур" target="_blank" class="btn btn-outline wa-btn">СВЯЗАТЬСЯ С НАМИ</a>
-            
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+      <div class="header-container">
+        <div class="logo">
+          <h1>ALIYA NURALIEVA</h1>
+          <span>PERMANENT MAKE UP STUDIO</span>
         </div>
+
+        <nav class="nav-menu">
+          <ul>
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#before-after">До / После</a></li>
+            <li><a href="#portfolio">Портфолио</a></li>
+            <li><a href="#education">Обучение</a></li>
+            <li><a href="#shop">Товары</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+          </ul>
+        </nav>
+
+        <a
+          href="https://wa.me/9969990207075?text=Здравствуйте,%20хочу%20проконсультироваться%20по%20поводу%20процедур"
+          target="_blank"
+          class="btn btn-outline wa-btn"
+          >СВЯЗАТЬСЯ С НАМИ</a
+        >
+
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
     </header>
 
     <!-- Главный экран -->
     <section id="home" class="hero">
-        <div class="hero-content reveal">
-            <span class="subtitle">PERMANENT MAKE UP • LAMINATION • EDUCATION</span>
-            <h2>Подчеркни свою красоту.<br>Создай свой стиль.</h2>
-            <p>Перманентный макияж, ламинирование и профессиональное обучение в Бишкеке.</p>
-            <div class="hero-buttons">
-                <!-- Прямая ссылка в WhatsApp -->
-                <a href="https://wa.me/9969990207075?text=Здравствуйте,%20хочу%20записаться%20к%20вам%20в%20студию" target="_blank" class="btn btn-primary">Записаться</a>
-                <a href="#portfolio" class="btn btn-secondary">Посмотреть работы</a>
-            </div>
+      <div class="hero-content reveal">
+        <span class="subtitle">PERMANENT MAKE UP • LAMINATION • EDUCATION</span>
+        <h2>Подчеркни свою красоту.<br />Создай свой стиль.</h2>
+        <p>
+          Перманентный макияж, ламинирование и профессиональное обучение в
+          Бишкеке.
+        </p>
+        <div class="hero-buttons">
+          <!-- Прямая ссылка в WhatsApp -->
+          <a
+            href="https://wa.me/9969990207075?text=Здравствуйте,%20хочу%20записаться%20к%20вам%20в%20студию"
+            target="_blank"
+            class="btn btn-primary"
+            >Записаться</a
+          >
+          <a href="#portfolio" class="btn btn-secondary">Посмотреть работы</a>
         </div>
-        <div class="hero-image reveal">
-            <!-- Поменяли название класса на hero-img-container -->
-            <div class="hero-img-container">
-                <img src="./assets/aliyafoto.jpg" alt="Мастер за работой">
-            </div>
-            <div class="decor-circle decor-1"></div>
-            <div class="decor-circle decor-2"></div>
+      </div>
+      <div class="hero-image reveal">
+        <!-- Поменяли название класса на hero-img-container -->
+        <div class="hero-img-container">
+          <img src="./assets/aliyafoto.jpg" alt="Мастер за работой" />
         </div>
+        <div class="decor-circle decor-1"></div>
+        <div class="decor-circle decor-2"></div>
+      </div>
     </section>
 
     <!-- О студии -->
     <section id="about" class="about section-padding">
-        <div class="container">
-            <div class="section-header reveal">
-                <h2>О НАС</h2>
-                <p>Aliya Nuralieva Studio — это пространство эстетики, качества и безопасности.</p>
-            </div>
-            <div class="stats-grid">
-                <div class="stat-card reveal">
-                    <h3 class="counter" data-target="5">0</h3>
-                    <p>лет опыта</p>
-                </div>
-                <div class="stat-card reveal">
-                    <h3 class="counter" data-target="1000">0</h3><span>+</span>
-                    <p>довольных клиентов</p>
-                </div>
-                <div class="stat-card reveal">
-                    <h3>100%</h3>
-                    <p>индивидуальный подход</p>
-                </div>
-                <div class="stat-card reveal">
-                    <h3>Premium</h3>
-                    <p>качество и стерильность</p>
-                </div>
-            </div>
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>О НАС</h2>
+          <p>
+            Aliya Nuralieva Studio — это пространство эстетики, качества и
+            безопасности.
+          </p>
         </div>
+        <div class="stats-grid">
+          <div class="stat-card reveal">
+            <h3 class="counter" data-target="5">0</h3>
+            <p>лет опыта</p>
+          </div>
+          <div class="stat-card reveal">
+            <h3 class="counter" data-target="1000">0</h3>
+            <span>+</span>
+            <p>довольных клиентов</p>
+          </div>
+          <div class="stat-card reveal">
+            <h3>100%</h3>
+            <p>индивидуальный подход</p>
+          </div>
+          <div class="stat-card reveal">
+            <h3>Premium</h3>
+            <p>качество и стерильность</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Услуги -->
     <section id="services" class="services section-padding bg-light">
-        <div class="container">
-            <div class="section-header reveal">
-                <h2>Наши услуги</h2>
-                <p>Выбирайте лучшее для своей красоты</p>
-            </div>
-            <div class="services-grid">
-                <div class="service-card reveal">
-                    <img src="https://i.pinimg.com/736x/58/c1/8d/58c18db3d97b8d171342277ddcb546ed.jpg" alt="Перманент бровей">
-                    <div class="service-info">
-                        <h3>Перманент бровей</h3>
-                        <p>Пудровое напыление. Естественный результат на 1.5 - 2 года.</p>
-                        <span class="price">от 4000 сом</span>
-                        <a href="https://wa.me/9969990207075?text=Здравствуйте,%20хочу%20записаться%20на%20перманент%20бровей" target="_blank" class="btn btn-sm btn-primary">Записаться</a>
-                    </div>
-                </div>
-                <div class="service-card reveal">
-                    <img src="https://i.pinimg.com/736x/d1/e9/02/d1e90223ded29036c24257e3795b21be.jpg" alt="Перманент губ">
-                    <div class="service-info">
-                        <h3>Перманент губ</h3>
-                        <p>Акварельная техника, помадный прокрас. Идеальный контур.</p>
-                        <span class="price">от 4500 сом</span>
-                        <a href="https://wa.me/9969990207075?text=Здравствуйте,%20хочу%20записаться%20на%20перманент%20губ" target="_blank" class="btn btn-sm btn-primary">Записаться</a>
-                    </div>
-                </div>
-                <div class="service-card reveal">
-                    <img src="https://i.pinimg.com/736x/b8/54/a9/b854a97cba1976e128276708e1aa6c18.jpg" alt="Межресничка">
-                    <div class="service-info">
-                        <h3>Ламинирование ресниц</h3>
-                        <p>Выразительный взгляд без макияжа каждый день.</p>
-                        <span class="price">от 3000 сом</span>
-                        <a href="https://wa.me/9969990207075?text=Здравствуйте,%20хочу%20записаться%20на%20межресничку" target="_blank" class="btn btn-sm btn-primary">Записаться</a>
-                    </div>
-                </div>
-                <div class="service-card reveal">
-                    <img src="https://i.pinimg.com/1200x/d5/01/2a/d5012afa0c14a2aecaa4d12cfa537e73.jpg" alt="Ламинирование">
-                    <div class="service-info">
-                        <h3>Ламинирование бровей</h3>
-                        <p>Долговременная укладка бровей.</p>
-                        <span class="price">от 1500 сом</span>
-                        <a href="https://wa.me/9969990207075?text=Здравствуйте,%20хочу%20записаться%20на%20ламинирование" target="_blank" class="btn btn-sm btn-primary">Записаться</a>
-                    </div>
-                </div>
-            </div>
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Наши услуги</h2>
+          <p>Выбирайте лучшее для своей красоты</p>
         </div>
+        <div class="services-grid">
+          <div class="service-card reveal">
+            <img
+              src="https://i.pinimg.com/736x/58/c1/8d/58c18db3d97b8d171342277ddcb546ed.jpg"
+              alt="Перманент бровей"
+            />
+            <div class="service-info">
+              <h3>Перманент бровей</h3>
+              <p>Пудровое напыление. Естественный результат на 1.5 - 2 года.</p>
+              <span class="price">от 4000 сом</span>
+              <a
+                href="https://wa.me/9969990207075?text=Здравствуйте,%20хочу%20записаться%20на%20перманент%20бровей"
+                target="_blank"
+                class="btn btn-sm btn-primary"
+                >Записаться</a
+              >
+            </div>
+          </div>
+          <div class="service-card reveal">
+            <img
+              src="https://i.pinimg.com/736x/d1/e9/02/d1e90223ded29036c24257e3795b21be.jpg"
+              alt="Перманент губ"
+            />
+            <div class="service-info">
+              <h3>Перманент губ</h3>
+              <p>Акварельная техника, помадный прокрас. Идеальный контур.</p>
+              <span class="price">от 4500 сом</span>
+              <a
+                href="https://wa.me/9969990207075?text=Здравствуйте,%20хочу%20записаться%20на%20перманент%20губ"
+                target="_blank"
+                class="btn btn-sm btn-primary"
+                >Записаться</a
+              >
+            </div>
+          </div>
+          <div class="service-card reveal">
+            <img
+              src="https://i.pinimg.com/736x/b8/54/a9/b854a97cba1976e128276708e1aa6c18.jpg"
+              alt="Межресничка"
+            />
+            <div class="service-info">
+              <h3>Ламинирование ресниц</h3>
+              <p>Выразительный взгляд без макияжа каждый день.</p>
+              <span class="price">от 3000 сом</span>
+              <a
+                href="https://wa.me/9969990207075?text=Здравствуйте,%20хочу%20записаться%20на%20межресничку"
+                target="_blank"
+                class="btn btn-sm btn-primary"
+                >Записаться</a
+              >
+            </div>
+          </div>
+          <div class="service-card reveal">
+            <img
+              src="https://i.pinimg.com/1200x/d5/01/2a/d5012afa0c14a2aecaa4d12cfa537e73.jpg"
+              alt="Ламинирование"
+            />
+            <div class="service-info">
+              <h3>Ламинирование бровей</h3>
+              <p>Долговременная укладка бровей.</p>
+              <span class="price">от 1500 сом</span>
+              <a
+                href="https://wa.me/9969990207075?text=Здравствуйте,%20хочу%20записаться%20на%20ламинирование"
+                target="_blank"
+                class="btn btn-sm btn-primary"
+                >Записаться</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- До / После -->
     <section id="before-after" class="before-after section-padding">
-        <div class="container">
-            <div class="section-header reveal">
-                <h2>ДО / ПОСЛЕ</h2>
-                <p>Результаты, которые говорят сами за себя</p>
-            </div>
-            
-            <div class="filter-buttons ba-filters reveal">
-                <button class="filter-btn active" data-filter="all">Все</button>
-                <button class="filter-btn" data-filter="brows">Брови</button>
-                <button class="filter-btn" data-filter="lips">Губы</button>
-                <button class="filter-btn" data-filter="lashes">Ресницы</button>
-            </div>
-
-            <div class="ba-grid" id="ba-gallery">
-                <!-- Карточки генерируются в JS -->
-            </div>
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>ДО / ПОСЛЕ</h2>
+          <p>Результаты, которые говорят сами за себя</p>
         </div>
+
+        <div class="filter-buttons ba-filters reveal">
+          <button class="filter-btn active" data-filter="all">Все</button>
+          <button class="filter-btn" data-filter="brows">Брови</button>
+          <button class="filter-btn" data-filter="lips">Губы</button>
+          <button class="filter-btn" data-filter="lashes">Ресницы</button>
+        </div>
+
+        <div class="ba-grid" id="ba-gallery">
+          <!-- Карточки генерируются в JS -->
+        </div>
+      </div>
     </section>
 
     <!-- Портфолио -->
     <section id="portfolio" class="portfolio section-padding bg-light">
-        <div class="container">
-            <div class="section-header reveal">
-                <h2>Наши работы</h2>
-                <p>Галерея образов</p>
-            </div>
-            
-            <div class="filter-buttons port-filters reveal">
-                <button class="filter-btn active" data-filter="all">Все</button>
-                <button class="filter-btn" data-filter="brows">Брови</button>
-                <button class="filter-btn" data-filter="lips">Губы</button>
-                <button class="filter-btn" data-filter="lami">Ламинирование</button>
-            </div>
-
-            <div class="masonry-grid" id="portfolio-gallery">
-                <!-- Заполняется через JS -->
-            </div>
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Наши работы</h2>
+          <p>Галерея образов</p>
         </div>
+
+        <div class="filter-buttons port-filters reveal">
+          <button class="filter-btn active" data-filter="all">Все</button>
+          <button class="filter-btn" data-filter="brows">Брови</button>
+          <button class="filter-btn" data-filter="lips">Губы</button>cl
+          <button class="filter-btn" data-filter="lami">Ламинирование</button>
+        </div>
+
+        <div class="masonry-grid" id="portfolio-gallery">
+          <!-- Заполняется через JS -->
+        </div>
+      </div>
     </section>
 
     <!-- Обучение -->
     <section id="education" class="education section-padding">
-        <div class="container">
-            <div class="edu-content reveal">
-                <div class="edu-text">
-                    <h2>Обучение перманентному макияжу</h2>
-                    <p>Стань востребованным мастером с нуля или повысь свою квалификацию. Авторская программа от Aliya Nuralieva.</p>
-                    <ul class="edu-list">
-                        <li>Базовое обучение с нуля (брови, губы, веки)</li>
-                        <li>Много практики на моделях</li>
-                        <li>Предоставление всех материалов на курсе</li>
-                        <li>Выдача сертификата международного образца</li>
-                        <li>Поддержка учеников после курса</li>
-                    </ul>
-                    <a href="https://wa.me/9969990207075?text=Здравствуйте,%20хочу%20узнать%20подробности%20про%20обучение" target="_blank" class="btn btn-primary">Хочу на обучение</a>
-                </div>
-                <div class="edu-image">
-                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80" alt="Обучение">
-                </div>
-            </div>
+      <div class="container">
+        <div class="edu-content reveal">
+          <div class="edu-text">
+            <h2>Обучение перманентному макияжу</h2>
+            <p>
+              Стань востребованным мастером с нуля или повысь свою квалификацию.
+              Авторская программа от Aliya Nuralieva.
+            </p>
+            <ul class="edu-list">
+              <li>Базовое обучение с нуля (брови, губы, веки)</li>
+              <li>Много практики на моделях</li>
+              <li>Предоставление всех материалов на курсе</li>
+              <li>Выдача сертификата международного образца</li>
+              <li>Поддержка учеников после курса</li>
+            </ul>
+            <a
+              href="https://wa.me/9969990207075?text=Здравствуйте,%20хочу%20узнать%20подробности%20про%20обучение"
+              target="_blank"
+              class="btn btn-primary"
+              >Хочу на обучение</a
+            >
+          </div>
+          <div class="edu-image">
+            <img
+              src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80"
+              alt="Обучение"
+            />
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Модели -->
     <section id="models" class="models section-padding bg-light">
-        <div class="container text-center reveal">
-            <h2>Стать моделью</h2>
-            <p>Приглашаем моделей на процедуры перманентного макияжа и ламинирования на специальных условиях для пополнения портфолио и обучения.</p>
-            <a href="https://wa.me/9969990207075?text=Здравствуйте,%20хочу%20стать%20моделью.%20Какие%20процедуры%20сейчас%20актуальны?" target="_blank" class="btn btn-secondary mt-3">Записаться как модель</a>
-        </div>
+      <div class="container text-center reveal">
+        <h2>Стать моделью</h2>
+        <p>
+          Приглашаем моделей на процедуры перманентного макияжа и ламинирования
+          на специальных условиях для пополнения портфолио и обучения.
+        </p>
+        <a
+          href="https://wa.me/9969990207075?text=Здравствуйте,%20хочу%20стать%20моделью.%20Какие%20процедуры%20сейчас%20актуальны?"
+          target="_blank"
+          class="btn btn-secondary mt-3"
+          >Записаться как модель</a
+        >
+      </div>
     </section>
 
     <!-- Магазин -->
     <section id="shop" class="shop section-padding">
-        <div class="container">
-            <div class="section-header reveal">
-                <h2>Магазин / Материалы</h2>
-                <p>Профессиональные материалы для мастеров</p>
-            </div>
-
-            <div class="shop-grid" id="shop-container">
-                <!-- Товары генерируются через JS -->
-            </div>
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Магазин / Материалы</h2>
+          <p>Профессиональные материалы для мастеров</p>
         </div>
+
+        <div class="shop-grid" id="shop-container">
+          <!-- Товары генерируются через JS -->
+        </div>
+      </div>
     </section>
 
     <!-- Отзывы -->
     <section id="reviews" class="reviews section-padding bg-light">
-        <div class="container">
-            <div class="section-header reveal">
-                <h2>Отзывы наших клиентов</h2>
-            </div>
-            <div class="slider-wrapper reveal">
-                <div class="slider-container" id="reviews-slider">
-                    <!-- Слайды генерируются в JS -->
-                </div>
-                <button class="slider-btn prev-btn">❮</button>
-                <button class="slider-btn next-btn">❯</button>
-            </div>
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Отзывы наших клиентов</h2>
         </div>
+        <div class="slider-wrapper reveal">
+          <div class="slider-container" id="reviews-slider">
+            <!-- Слайды генерируются в JS -->
+          </div>
+          <button class="slider-btn prev-btn">❮</button>
+          <button class="slider-btn next-btn">❯</button>
+        </div>
+      </div>
     </section>
 
     <!-- Контакты и Footer -->
     <footer id="contacts" class="footer">
-        <div class="container footer-content">
-            <div class="footer-info">
-                <h3>ALIYA NURALIEVA STUDIO</h3>
-                <p>Permanent Make Up • Lamination • Education</p>
-                <p class="address">Бишкек, Кыргызстан</p>
-            </div>
-            <div class="footer-links">
-                <h4>Навигация</h4>
-                <ul>
-                    <li><a href="#home">Главная</a></li>
-                    <li><a href="#services">Услуги</a></li>
-                    <li><a href="#portfolio">Портфолио</a></li>
-                    <li><a href="#education">Обучение</a></li>
-                </ul>
-            </div>
-            <div class="footer-socials">
-                <h4>Связь с нами</h4>
-                <a href="https://wa.me/9969990207075" target="_blank" class="social-link">WhatsApp: +996 999 020 7075</a>
-                <a href="https://instagram.com/aliyanuralieva.studio" target="_blank" class="social-link">Instagram: @aliyanuralieva.studio</a>
-                <div class="social-btns">
-                    <a href="https://wa.me/9969990207075" class="btn btn-primary" target="_blank">Написать в WhatsApp</a>
-                </div>
-            </div>
+      <div class="container footer-content">
+        <div class="footer-info">
+          <h3>ALIYA NURALIEVA STUDIO</h3>
+          <p>Permanent Make Up • Lamination • Education</p>
+          <p class="address">Бишкек, Кыргызстан</p>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Aliya Nuralieva Studio. Все права защищены.</p>
+        <div class="footer-links">
+          <h4>Навигация</h4>
+          <ul>
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#portfolio">Портфолио</a></li>
+            <li><a href="#education">Обучение</a></li>
+          </ul>
         </div>
+        <div class="footer-socials">
+          <h4>Связь с нами</h4>
+          <a
+            href="https://wa.me/9969990207075"
+            target="_blank"
+            class="social-link"
+            >WhatsApp: +996 999 020 7075</a
+          >
+          <a
+            href="https://instagram.com/aliyanuralieva.studio"
+            target="_blank"
+            class="social-link"
+            >Instagram: @aliyanuralieva.studio</a
+          >
+          <div class="social-btns">
+            <a
+              href="https://wa.me/9969990207075"
+              class="btn btn-primary"
+              target="_blank"
+              >Написать в WhatsApp</a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aliya Nuralieva Studio. Все права защищены.</p>
+      </div>
     </footer>
 
     <!-- Лайтбокс (увеличение фото) -->
     <div class="modal-overlay lightbox-overlay" id="lightbox-modal">
-        <span class="close-modal lightbox-close">&times;</span>
-        <img class="lightbox-img" id="lightbox-image" src="" alt="Zoomed">
+      <span class="close-modal lightbox-close">&times;</span>
+      <img class="lightbox-img" id="lightbox-image" src="" alt="Zoomed" />
     </div>
 
     <script src="main.js"></script>
-</body>
+  </body>
 </html>
