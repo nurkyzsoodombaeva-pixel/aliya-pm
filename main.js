@@ -197,7 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // 7. МАГАЗИН (ДОБАВЛЕНИЕ ТОВАРОВ ЧЕРЕЗ КОД)
-  const phoneWhatsApp = "9969990207075";
+  const phoneWhatsApp = "996990207075";
   const shopContainer = document.getElementById("shop-container");
 
   // ===== ЧТОБЫ ДОБАВИТЬ ТОВАР, ПРОСТО ДОБАВЬТЕ НОВУЮ СТРОЧКУ СЮДА =====
