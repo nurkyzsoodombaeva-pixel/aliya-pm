@@ -117,9 +117,17 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: 600; }
 .ba-item { position: relative; border-radius: 15px; overflow: hidden; height: 300px; cursor: pointer; }
 .ba-item img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
 .ba-item .img-before { z-index: 1; }
-.ba-item .img-after { z-index: 2; clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%); transition: clip-path 0.4s ease; }
-.ba-item:hover .img-after { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
-.ba-labels { position: absolute; bottom: 10px; width: 100%; display: flex; justify-content: space-between; padding: 0 15px; z-index: 3; pointer-events: none; }
+/* НОВЫЙ КОД: */
+.ba-item .img-after { 
+    z-index: 2; 
+    /* Изначально показываем фото "После" почти полностью (оставляем 10% для "До" справа) */
+    clip-path: polygon(0 0, 90% 0, 90% 100%, 0 100%); 
+    transition: clip-path 0.6s cubic-bezier(0.25, 1, 0.5, 1); 
+}
+.ba-item:hover .img-after { 
+    /* При наведении фото "После" уезжает влево, открывая фото "До" полностью */
+    clip-path: polygon(0 0, 0% 0, 0% 100%, 0 100%); 
+}.ba-labels { position: absolute; bottom: 10px; width: 100%; display: flex; justify-content: space-between; padding: 0 15px; z-index: 3; pointer-events: none; }
 .ba-labels span { background: rgba(0,0,0,0.5); color: #fff; padding: 2px 10px; border-radius: 10px; font-size: 12px; }
 
 .masonry-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; }
@@ -136,7 +144,7 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: 600; }
 .edu-image { flex: 1; }
 .edu-image img { border-radius: 20px; }
 
-.shop-controls { text-align: right; margin-bottom: 30px; }
+/* Магазин - стили карточек не тронуты! */
 .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 30px; }
 .product-card { background: #fff; border: 1px solid #eee; border-radius: 15px; padding: 20px; text-align: center; position: relative; transition: var(--transition); }
 .product-card:hover { box-shadow: var(--shadow); }
@@ -144,7 +152,6 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: 600; }
 .product-card h4 { font-size: 1.1rem; margin-bottom: 5px; }
 .product-card .cat { font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 10px;}
 .product-card .price { font-weight: bold; color: var(--graphite); font-size: 1.2rem; margin: 10px 0; display: block;}
-.btn-delete-prod { position: absolute; top: 10px; right: 10px; background: #ff4d4d; color: white; border: none; border-radius: 50%; width: 25px; height: 25px; cursor: pointer; font-size: 12px; display: flex; align-items: center; justify-content: center; }
 
 .slider-wrapper { position: relative; overflow: hidden; padding: 20px 40px; }
 .slider-container { display: flex; transition: transform 0.5s ease; gap: 20px; }
@@ -171,18 +178,8 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: 600; }
 
 .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 2000; opacity: 0; visibility: hidden; transition: var(--transition); backdrop-filter: blur(5px); }
 .modal-overlay.active { opacity: 1; visibility: visible; }
-.modal { background: var(--white); padding: 40px; border-radius: 20px; width: 90%; max-width: 450px; position: relative; transform: translateY(-20px); transition: var(--transition); }
-.modal-overlay.active .modal { transform: translateY(0); }
-.close-modal { position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-muted); }
-.modal h3 { text-align: center; margin-bottom: 25px; }
-form input, form select, form textarea { width: 100%; padding: 12px 15px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 10px; font-family: var(--font-main); font-size: 14px; outline: none; }
-form input:focus, form select:focus, form textarea:focus { border-color: var(--accent); }
-
 .lightbox-overlay .lightbox-img { max-width: 90%; max-height: 90vh; border-radius: 10px; box-shadow: 0 0 30px rgba(0,0,0,0.5); }
-.lightbox-close { color: white; font-size: 40px; top: 20px; right: 40px; }
-
-.toast { position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%); background: #4caf50; color: white; padding: 15px 30px; border-radius: 30px; z-index: 3000; transition: bottom 0.4s ease; box-shadow: var(--shadow); }
-.toast.show { bottom: 30px; }
+.lightbox-close { position: absolute; top: 20px; right: 40px; color: white; font-size: 40px; cursor: pointer; background: none; border: none;}
 
 .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
 .reveal.active { opacity: 1; transform: translateY(0); }
