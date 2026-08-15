@@ -60,11 +60,21 @@ document.addEventListener('DOMContentLoaded', () => {
     // 3. Данные для галерей (До/После и Портфолио)
     const baData = [
         { cat: 'brows', before: './assets/lamibrow2.jpg', after: './assets/dolamibrow.jpg' },
+<<<<<<< HEAD
         { cat: 'lips', before: './assets/plamilash.jpg', after: './assets/dolamilash(2).jpg' },
         { cat: 'brows', before: './assets/plamilash2.jpg', after: './assets/dolamilash.jpg' },
         { cat: 'lashes', before: './assets/ppm.jpg', after: './assets/dopmbrow.jpg' },
         { cat: 'lips', before: './assets/ppm2.jpg', after: './assets/dopmbrow2.jpg' },
         { cat: 'brows', before: './assets/ppmlip.jpg', after: './assets/dopmlip.jpg' }
+=======
+        { cat: 'lips',  before: './assets/ppmlip.jpg', after: './assets/dopmlip.jpg'  },
+        { cat: 'brows', before: './assets/ppm.jpg', after: './assets/dopmbrow.jpg' },
+       
+                { cat: 'lashes', before: './assets/plamilash2.jpg', after: './assets/dolamilash.jpg' },
+
+        { cat: 'brows', before: './assets/ppm2.jpg', after: './assets/dopmbrow2.jpg' },
+        { cat: 'lashes',before: './assets/plamilash.jpg', after: './assets/dolamilash(2).jpg'}
+>>>>>>> cd3757d4a999a14567a37e003a0728e26b8c63c6
     ];
 
     const portfolioData = [

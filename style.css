@@ -90,10 +90,41 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: 600; }
 .hero-content p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 40px; max-width: 400px; }
 .hero-buttons { display: flex; gap: 15px; }
 .hero-image { flex: 1; position: relative; display: flex; justify-content: center; }
+<<<<<<< HEAD
 .circle-img-container { width: 450px; height: 450px; border-radius: 50%; overflow: hidden; position: relative; z-index: 2; box-shadow: var(--shadow); }
 .circle-img-container img { width: 100%; height: 100%; object-fit: cover; }
 .decor-circle { position: absolute; border-radius: 50%; z-index: 1; }
 .decor-1 { width: 500px; height: 500px; background: linear-gradient(135deg, rgba(232, 196, 196, 0.2), transparent); top: -20px; left: -20px; }
+=======
+/* НОВЫЙ КОД (Вертикальное фото с мягкими углами): */
+.hero-img-container {
+    width: 420px;
+    height: 580px; /* Высота больше ширины для фото в полный рост */
+    border-radius: 30px; /* Красивые закругленные углы вместо круга */
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+    box-shadow: var(--shadow);
+}
+.hero-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+/* КАК СТАЛО (Прямоугольный фон позади): */
+.decor-circle { 
+    position: absolute; 
+    border-radius: 30px; /* Такие же закругленные углы, как у фото */
+    z-index: 1; 
+}
+.decor-1 { 
+    width: 420px; /* Такая же ширина, как у фото */
+    height: 580px; /* Такая же высота, как у фото */
+    background: linear-gradient(135deg, rgba(232, 196, 196, 0.5), transparent); 
+    top: 30px; /* Смещаем вниз */
+    left: -30px; /* Смещаем влево */
+}
+>>>>>>> cd3757d4a999a14567a37e003a0728e26b8c63c6
 
 .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; text-align: center; }
 .stat-card h3 { font-size: 2.5rem; color: var(--accent); display: inline-block; }
@@ -190,9 +221,14 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: 600; }
     .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .edu-content { flex-direction: column; padding: 30px; }
     .review-card { min-width: calc(50% - 10px); }
+<<<<<<< HEAD
     .circle-img-container { width: 350px; height: 350px; }
     .decor-1 { width: 400px; height: 400px; }
 }
+=======
+    .hero-img-container { width: 340px; height: 480px; }
+.decor-1 { width: 340px; height: 480px; top: 20px; left: -20px; }}
+>>>>>>> cd3757d4a999a14567a37e003a0728e26b8c63c6
 
 @media (max-width: 768px) {
     .nav-menu { position: fixed; top: 70px; left: -100%; width: 100%; height: calc(100vh - 70px); background: var(--white); flex-direction: column; align-items: center; justify-content: center; transition: 0.4s; }
@@ -205,6 +241,7 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: 600; }
     .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
     
     .hero-content h2 { font-size: 2.5rem; }
+<<<<<<< HEAD
     .circle-img-container { width: 280px; height: 280px; }
     .decor-1 { display: none; }
     .review-card { min-width: 100%; }
@@ -363,4 +400,9 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: 600; }
         width: 260px;
         height: 260px;
     }
+=======
+    .hero-img-container { width: 300px; height: 420px; border-radius: 20px; }
+    .decor-1 { display: none; }
+    .review-card { min-width: 100%; }
+>>>>>>> cd3757d4a999a14567a37e003a0728e26b8c63c6
 }
