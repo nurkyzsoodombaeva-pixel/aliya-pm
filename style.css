@@ -676,6 +676,73 @@ h3 {
   transform: translateY(0);
 }
 
+/* ================================
+   БЛОК "ЖДЁМ ВАС В СТУДИИ"
+   ================================ */
+.visit-wrapper {
+  max-width: 500px; /* Делаем аккуратный узкий блок по центру */
+  margin: 0 auto;
+  background-color: var(--bg-light);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+.visit-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 25px;
+  gap: 15px;
+}
+.visit-icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--graphite);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.visit-item h4 {
+  font-family: var(--font-main);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--graphite);
+  margin-bottom: 5px;
+}
+.visit-item p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.visit-socials {
+  display: flex;
+  gap: 15px;
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 1px solid #eaeaec;
+}
+.visit-social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  color: var(--white);
+  transition: var(--transition);
+}
+.visit-social-btn svg {
+  width: 20px;
+  height: 20px;
+}
+.visit-social-btn:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(232, 196, 196, 0.5);
+}
+
 @media (max-width: 992px) {
   .hero {
     flex-direction: column;
